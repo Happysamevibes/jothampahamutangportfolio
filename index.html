@@ -1,130 +1,254 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Jotham L. Pahamutang, a BSIT student and developer focused on creating practical, responsive, and user-friendly web and mobile systems.">
-  <title>Home — Portfolio Dossier</title>
+  <meta name="description" content="Portfolio of Jotham L. Pahamutang — BSIT IT Practitioner specializing in Networking &amp; IoT, Cybersecurity &amp; Digital Safety, and Modern AI &amp; Hardware.">
+  <title>Jotham L. Pahamutang — BSIT IT Practitioner Portfolio</title>
 
-  <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=2.0.0">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        document.documentElement.dataset.theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=3.0.1">
+  <link rel="stylesheet" href="js/docx-preview.css?v=3.0.0">
 </head>
 <body>
 
-  <div class="app-container">
+  <div class="aurora-backdrop" aria-hidden="true"></div>
 
-    <!-- Mobile Top Header -->
-    <header class="mobile-header">
-      <div class="mobile-brand">Portfolio</div>
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation Menu">
-        <i data-lucide="menu"></i>
-      </button>
-    </header>
+  <div class="app-shell">
 
-    <!-- Top Navigation Bar / Mobile Drawer -->
-    <aside class="sidebar" id="sidebar">
-      <!-- Brand (desktop: shown in nav bar; mobile: hidden, shown in mobile-header instead) -->
-      <div class="sidebar-brand">Portfolio</div>
-
-      <!-- Navigation Links -->
-      <nav class="sidebar-nav-container">
-        <div class="nav-group">
-          <div class="nav-group-title">Navigation</div>
-          <a href="index.html" class="nav-item active">
-            <i data-lucide="home"></i>
-            <span>Home</span>
-          </a>
-
-          <a href="activities.html" class="nav-item">
-            <i data-lucide="folder-open"></i>
-            <span>Activities</span>
-          </a>
-
-          <a href="certificates.html" class="nav-item">
-            <i data-lucide="award"></i>
-            <span>My Certificates</span>
-          </a>
+    <!-- Slim Expandable Left Icon Rail / Mobile Floating Bottom Bar -->
+    <aside class="nav-rail" aria-label="Primary Navigation">
+      <a href="index.html" class="rail-profile" aria-label="Jotham L. Pahamutang Home">
+        <div class="rail-avatar-wrap">
+          <img
+            src="image.jpg"
+            alt="Jotham L. Pahamutang"
+            class="rail-avatar"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 fill=%22%230F1420%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2224%22 fill=%22%2300E5A0%22>JP</text></svg>';"
+          >
+          <span class="rail-online-dot" aria-hidden="true"></span>
         </div>
+        <div class="rail-identity">
+          <span class="rail-name">Jotham L.P.</span>
+          <span class="rail-role">BSIT · PH</span>
+        </div>
+      </a>
+
+      <nav class="rail-nav">
+        <a href="index.html" class="rail-link active" aria-current="page">
+          <span class="rail-icon-box"><i data-lucide="home"></i></span>
+          <span class="rail-label">Home</span>
+        </a>
+        <a href="activities.html" class="rail-link">
+          <span class="rail-icon-box"><i data-lucide="folder-open"></i></span>
+          <span class="rail-label">Activities</span>
+        </a>
+        <a href="certificates.html" class="rail-link">
+          <span class="rail-icon-box"><i data-lucide="award"></i></span>
+          <span class="rail-label">Certificates</span>
+        </a>
       </nav>
 
-      <!-- Footer (location chip, inline on desktop / stacked on mobile) -->
-      <div class="sidebar-footer">
-        <div class="footer-location">
-          <span class="loc-title">
-            <i data-lucide="map-pin" style="width:13px;height:13px;"></i>
-            Guipos, Zamboanga del Sur
-          </span>
-          <span class="loc-detail">Philippines</span>
+      <div class="rail-footer">
+        <div class="rail-location" title="Guipos, Zamboanga del Sur, Philippines">
+          <span class="rail-icon-box"><i data-lucide="map-pin"></i></span>
+          <span class="rail-label">Guipos, PH</span>
         </div>
+        <button type="button" class="rail-link" id="theme-toggle-btn" aria-label="Toggle Dark or Light Mode">
+          <span class="rail-icon-box"><i data-lucide="sun" id="theme-toggle-icon"></i></span>
+          <span class="rail-label" id="theme-toggle-label">Arctic Light</span>
+        </button>
       </div>
     </aside>
 
-    <!-- Main Content Pane -->
+    <!-- Main Content -->
     <main class="main-content">
-      <div class="content-wrapper">
+      <div class="page-container">
 
-        <!-- Hero Section -->
-        <section id="home" class="hero-section stagger-in">
+        <!-- Tech-HUD Hero Section -->
+        <section id="home" class="hero-hud glass-panel">
+          <div class="hero-hud-copy">
+            <div class="status-pill">
+              <span class="status-beacon" aria-hidden="true"></span>
+              <span>Available / BSIT IT Practitioner</span>
+            </div>
 
-          <!-- Portrait Column — glowing ring avatar -->
-          <div class="hero-image-col">
-            <div class="hero-portrait-card">
+            <h1 class="hero-headline">
+              Jotham L. <span class="text-aurora-gradient">Pahamutang</span>
+            </h1>
+
+            <p class="hero-lead">
+              As a 4th-year Bachelor of Science in Information Technology student at J.H. Cerilles State College, I build practical systems, simulate resilient networks, and translate modern computing concepts into dependable real-world workflows.
+            </p>
+
+            <p class="hero-bio-sub">
+              Backed by two years of data encoding and documentation discipline with the Philippine National Police (PNP) alongside verified Cisco Networking Academy, CHED, and DICT-ITU credentials.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="certificates.html" class="btn-cyber btn-cyber-primary">
+                <i data-lucide="award"></i>
+                <span>Explore Certificates</span>
+              </a>
+              <button
+                type="button"
+                class="btn-cyber btn-cyber-secondary"
+                data-preview-file="assets/Application Letter.pdf"
+                data-preview-title="Application Letter"
+              >
+                <i data-lucide="file-text"></i>
+                <span>Application Letter</span>
+              </button>
+            </div>
+
+            <div class="hero-telemetry" aria-label="Portfolio Metrics">
+              <div class="telemetry-cell">
+                <div class="telemetry-value">13</div>
+                <div class="telemetry-label">Verified Certs</div>
+              </div>
+              <div class="telemetry-cell">
+                <div class="telemetry-value">07</div>
+                <div class="telemetry-label">Career Docs</div>
+              </div>
+              <div class="telemetry-cell">
+                <div class="telemetry-value">2+ Yrs</div>
+                <div class="telemetry-label">PNP Encoding</div>
+              </div>
+              <div class="telemetry-cell">
+                <div class="telemetry-value">BSIT-4</div>
+                <div class="telemetry-label">JHCSC Track</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portrait Frame with Animated Aurora Glow -->
+          <div class="hero-portrait-stage">
+            <div class="hero-aurora-ring" aria-hidden="true"></div>
+            <div class="hero-portrait-frame">
               <img
                 src="image.jpg"
                 alt="Portrait of Jotham L. Pahamutang"
-                class="hero-avatar"
-                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22168%22 height=%22168%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%230A0F1E%22/><text x=%2250%25%22 y=%2252%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2228%22 fill=%2206B6D4%22>JLP</text></svg>';"
+                class="hero-portrait-img"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 400%22><rect width=%22320%22 height=%22400%22 fill=%22%230F1420%22/><text x=%2250%25%22 y=%2252%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2248%22 fill=%22%2300E5A0%22>JLP</text></svg>';"
               >
+              <div class="hero-hud-caption">
+                <span><strong>J.L.P</strong> // BSIT-4</span>
+                <span>JHCSC</span>
+              </div>
             </div>
           </div>
-
-          <!-- Text Column -->
-          <div class="hero-text-col">
-            <h1 class="hero-name-heading">Jotham L. Pahamutang</h1>
-
-            <div class="hero-bio-container">
-              <p class="hero-bio-p">
-                As a BSIT student, I am driven by a strong passion for technology and a commitment to continuous growth. I find purpose in building practical systems, exploring innovative solutions, and turning ideas into reality. Each project I take on sharpens my abilities and strengthens my approach to problem-solving.
-              </p>
-              <p class="hero-bio-p">
-                Through hands-on projects and academic activities, I constantly expand my skill set and deepen my understanding of the field. Every challenge and setback becomes a valuable lesson — fueling my development and shaping me into a more capable and well-rounded IT professional.
-              </p>
-            </div>
-          </div>
-
         </section>
 
-        <!-- Quick Entry-point Cards -->
-        <section class="stats-section">
-          <div class="stats-grid stagger-in">
-
-            <div class="stat-card dashboard-card">
-              <div class="stat-icon-chip"><i data-lucide="user-round"></i></div>
-              <div>
-                <div class="stat-num">About Me</div>
-                <div class="stat-label">Background &amp; personal details</div>
-              </div>
-              <span class="stat-card-open">Open <i data-lucide="arrow-right"></i></span>
+        <!-- 3-Column Glass Feature Grid: Core Tracks -->
+        <section id="tracks" aria-labelledby="tracks-heading">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">// Core Specializations</div>
+              <h2 id="tracks-heading" class="section-heading">Technical Tracks &amp; Capabilities</h2>
             </div>
+          </div>
 
-            <div class="stat-card dashboard-card">
-              <div class="stat-icon-chip"><i data-lucide="sparkles"></i></div>
-              <div>
-                <div class="stat-num">Hobbies &amp; Favorites</div>
-                <div class="stat-label">What I enjoy and what I love</div>
+          <div class="tracks-grid">
+            <article class="track-card">
+              <div class="track-icon-chip">
+                <i data-lucide="network"></i>
               </div>
-              <span class="stat-card-open">Open <i data-lucide="arrow-right"></i></span>
-            </div>
-
-            <div class="stat-card dashboard-card">
-              <div class="stat-icon-chip"><i data-lucide="mail"></i></div>
-              <div>
-                <div class="stat-num">Contact Me</div>
-                <div class="stat-label">Email, number &amp; socials</div>
+              <div class="track-code">Track 01 · Cisco Packet Tracer</div>
+              <h3 class="track-title">Networking &amp; IoT</h3>
+              <p class="track-desc">
+                Designing and simulating multi-device network topologies, IP addressing schemes, and connected Internet of Things workflows in Cisco Packet Tracer.
+              </p>
+              <div class="track-tags">
+                <span class="track-tag">Packet Tracer</span>
+                <span class="track-tag">Network Sim</span>
+                <span class="track-tag">IoT Systems</span>
               </div>
-              <span class="stat-card-open">Open <i data-lucide="arrow-right"></i></span>
-            </div>
+            </article>
 
+            <article class="track-card track-violet">
+              <div class="track-icon-chip">
+                <i data-lucide="shield-check"></i>
+              </div>
+              <div class="track-code">Track 02 · Defense &amp; Governance</div>
+              <h3 class="track-title">Cybersecurity &amp; Digital Safety</h3>
+              <p class="track-desc">
+                Applying threat awareness, online privacy safeguards, digital hygiene, and secure collaboration standards across modern enterprise environments.
+              </p>
+              <div class="track-tags">
+                <span class="track-tag">Cyber Hygiene</span>
+                <span class="track-tag">Threat Awareness</span>
+                <span class="track-tag">Digital Safety</span>
+              </div>
+            </article>
+
+            <article class="track-card">
+              <div class="track-icon-chip">
+                <i data-lucide="cpu"></i>
+              </div>
+              <div class="track-code">Track 03 · Applied Computing</div>
+              <h3 class="track-title">Modern AI &amp; Hardware</h3>
+              <p class="track-desc">
+                Combining responsible AI literacy and prompt workflows with foundational computer hardware diagnostics, assembly, and preventive maintenance.
+              </p>
+              <div class="track-tags">
+                <span class="track-tag">AI Literacy</span>
+                <span class="track-tag">Prompt Craft</span>
+                <span class="track-tag">PC Hardware</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Personal Dossier Quick-Access Strip -->
+        <section id="dossier" aria-labelledby="dossier-heading">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">// Personal Dossier</div>
+              <h2 id="dossier-heading" class="section-heading">Background, Interests &amp; Contact</h2>
+            </div>
+          </div>
+
+          <div class="dossier-grid">
+            <button type="button" class="dossier-card" data-info-key="about">
+              <div class="dossier-icon"><i data-lucide="user-round"></i></div>
+              <div>
+                <div class="dossier-title">About Me</div>
+                <div class="dossier-sub">Education, age &amp; profile details</div>
+              </div>
+              <span class="dossier-arrow"><i data-lucide="arrow-right"></i></span>
+            </button>
+
+            <button type="button" class="dossier-card" data-info-key="hobbies">
+              <div class="dossier-icon"><i data-lucide="sparkles"></i></div>
+              <div>
+                <div class="dossier-title">Hobbies &amp; Favorites</div>
+                <div class="dossier-sub">Interests outside of coding</div>
+              </div>
+              <span class="dossier-arrow"><i data-lucide="arrow-right"></i></span>
+            </button>
+
+            <button type="button" class="dossier-card" data-info-key="contact">
+              <div class="dossier-icon"><i data-lucide="mail"></i></div>
+              <div>
+                <div class="dossier-title">Contact Me</div>
+                <div class="dossier-sub">Email, phone &amp; location</div>
+              </div>
+              <span class="dossier-arrow"><i data-lucide="arrow-right"></i></span>
+            </button>
           </div>
         </section>
 
@@ -133,25 +257,76 @@
 
   </div>
 
-  <!-- Modal Popup Overlay -->
-  <div id="stat-modal" class="modal-overlay">
-    <div class="modal-card">
-      <header class="modal-header">
-        <h3 id="modal-title">About Me</h3>
-        <button id="modal-close" class="modal-close-btn" aria-label="Close Pop-up">
+  <!-- Personal Dossier Info Modal -->
+  <div id="info-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="info-panel">
+      <header class="info-modal-header">
+        <h3 id="info-modal-title" class="info-modal-title">About Me</h3>
+        <button type="button" id="info-modal-close" class="viewer-close-btn" aria-label="Close Information Modal">
           <i data-lucide="x"></i>
+          <span>Close</span>
         </button>
       </header>
-      <div id="modal-content" class="modal-content-area">
-        <!-- Dynamic content injected via JavaScript -->
+      <div id="info-modal-body" class="info-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Unified 2-in-1 Modal Document Viewer -->
+  <div id="viewer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+    <div class="viewer-panel">
+      <header class="viewer-toolbar">
+        <div class="viewer-title-group">
+          <div class="viewer-icon-badge">
+            <i data-lucide="file-text"></i>
+          </div>
+          <div class="viewer-title-meta">
+            <h3 id="viewer-title" class="viewer-title">Document Preview</h3>
+            <div class="viewer-subrow">
+              <span id="viewer-format-pill" class="viewer-format-pill">PDF</span>
+              <span id="viewer-page-pill" class="viewer-page-pill">Page 1 / 1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="viewer-controls">
+          <div class="viewer-zoom-group" aria-label="Zoom Controls">
+            <button type="button" id="viewer-zoom-out" class="viewer-icon-btn" aria-label="Zoom Out">
+              <i data-lucide="minus"></i>
+            </button>
+            <span id="viewer-zoom-readout" class="viewer-zoom-readout">100%</span>
+            <button type="button" id="viewer-zoom-in" class="viewer-icon-btn" aria-label="Zoom In">
+              <i data-lucide="plus"></i>
+            </button>
+            <button type="button" id="viewer-zoom-reset" class="viewer-icon-btn" aria-label="Reset Zoom">
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </div>
+
+          <a id="viewer-download-btn" href="#" download class="viewer-download-btn">
+            <i data-lucide="download"></i>
+            <span>Download</span>
+          </a>
+
+          <button type="button" id="viewer-close-btn" class="viewer-close-btn" aria-label="Close Preview">
+            <i data-lucide="x"></i>
+            <span>Close</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="viewer-stage" class="viewer-stage">
+        <div id="viewer-canvas-wrap" class="viewer-canvas-wrap">
+          <div id="viewer-content" style="width: 100%;"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Lucide CDN -->
+  <!-- Libraries -->
   <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- Interactive Script -->
-  <script src="app.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="js/jszip.min.js"></script>
+  <script src="js/docx-preview.min.js"></script>
+  <script src="app.js?v=3.0.0" defer></script>
 </body>
 </html>

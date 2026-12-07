@@ -1,272 +1,167 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Activities — Portfolio of Jotham L. Pahamutang. Academic reflections and coursework documents.">
-  <title>Activities — Portfolio Dossier</title>
+  <meta name="description" content="Activities, Reflection Papers &amp; Career Documents — Portfolio of Jotham L. Pahamutang.">
+  <title>Activities — Jotham L. Pahamutang</title>
 
-  <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=2.0.0">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        document.documentElement.dataset.theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=3.0.1">
+  <link rel="stylesheet" href="js/docx-preview.css?v=3.0.0">
 </head>
 <body>
 
-  <div class="app-container">
+  <div class="aurora-backdrop" aria-hidden="true"></div>
 
-    <!-- Mobile Top Header -->
-    <header class="mobile-header">
-      <div class="mobile-brand">Portfolio</div>
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation Menu">
-        <i data-lucide="menu"></i>
-      </button>
-    </header>
+  <div class="app-shell">
 
-    <!-- Top Navigation Bar / Mobile Drawer -->
-    <aside class="sidebar" id="sidebar">
-      <!-- Brand (desktop: shown in nav bar; mobile: hidden, shown in mobile-header instead) -->
-      <div class="sidebar-brand">Portfolio</div>
-
-      <!-- Navigation Links -->
-      <nav class="sidebar-nav-container">
-        <div class="nav-group">
-          <div class="nav-group-title">Navigation</div>
-          <a href="index.html" class="nav-item">
-            <i data-lucide="home"></i>
-            <span>Home</span>
-          </a>
-
-          <a href="activities.html" class="nav-item active">
-            <i data-lucide="folder-open"></i>
-            <span>Activities</span>
-          </a>
-
-          <a href="certificates.html" class="nav-item">
-            <i data-lucide="award"></i>
-            <span>My Certificates</span>
-          </a>
+    <!-- Slim Expandable Left Icon Rail / Mobile Floating Bottom Bar -->
+    <aside class="nav-rail" aria-label="Primary Navigation">
+      <a href="index.html" class="rail-profile" aria-label="Jotham L. Pahamutang Home">
+        <div class="rail-avatar-wrap">
+          <img
+            src="image.jpg"
+            alt="Jotham L. Pahamutang"
+            class="rail-avatar"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 fill=%22%230F1420%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2224%22 fill=%22%2300E5A0%22>JP</text></svg>';"
+          >
+          <span class="rail-online-dot" aria-hidden="true"></span>
         </div>
+        <div class="rail-identity">
+          <span class="rail-name">Jotham L.P.</span>
+          <span class="rail-role">BSIT · PH</span>
+        </div>
+      </a>
+
+      <nav class="rail-nav">
+        <a href="index.html" class="rail-link">
+          <span class="rail-icon-box"><i data-lucide="home"></i></span>
+          <span class="rail-label">Home</span>
+        </a>
+        <a href="activities.html" class="rail-link active" aria-current="page">
+          <span class="rail-icon-box"><i data-lucide="folder-open"></i></span>
+          <span class="rail-label">Activities</span>
+        </a>
+        <a href="certificates.html" class="rail-link">
+          <span class="rail-icon-box"><i data-lucide="award"></i></span>
+          <span class="rail-label">Certificates</span>
+        </a>
       </nav>
 
-      <!-- Footer (location chip, inline on desktop / stacked on mobile) -->
-      <div class="sidebar-footer">
-        <div class="footer-location">
-          <span class="loc-title">
-            <i data-lucide="map-pin" style="width:13px;height:13px;"></i>
-            Guipos, Zamboanga del Sur
-          </span>
-          <span class="loc-detail">Philippines</span>
+      <div class="rail-footer">
+        <div class="rail-location" title="Guipos, Zamboanga del Sur, Philippines">
+          <span class="rail-icon-box"><i data-lucide="map-pin"></i></span>
+          <span class="rail-label">Guipos, PH</span>
         </div>
+        <button type="button" class="rail-link" id="theme-toggle-btn" aria-label="Toggle Dark or Light Mode">
+          <span class="rail-icon-box"><i data-lucide="sun" id="theme-toggle-icon"></i></span>
+          <span class="rail-label" id="theme-toggle-label">Arctic Light</span>
+        </button>
       </div>
     </aside>
 
-    <!-- Main Content Pane -->
+    <!-- Main Content -->
     <main class="main-content">
-      <div class="content-wrapper">
+      <div class="page-container">
 
-        <!-- Page Header & Sort Control -->
-        <div class="reflection-page-header activities-page-header">
-          <div>
-            <span class="doc-badge">Overview</span>
-            <h1 class="page-title">Activities</h1>
+        <!-- Page Header (No Category or File-Type Filter Pills) -->
+        <header class="page-header">
+          <span class="eyebrow-badge">
+            <i data-lucide="file-stack"></i>
+            <span>Career Documents &amp; Reflections</span>
+          </span>
+          <div class="page-header-row">
+            <div>
+              <h1 class="page-title">Activities &amp; Reflections</h1>
+              <p class="page-subtitle">
+                Academic reflection essays, seminar takeaways, and career application documents ready for instant browser preview or download.
+              </p>
+            </div>
+            <div class="count-pill" id="activities-count-badge">7 Documents</div>
           </div>
+        </header>
 
-          <!-- Sort control dropdown -->
-          <div class="activities-sort">
-            <label for="activities-sort" class="activities-sort-label">Sort by</label>
-            <div class="activities-sort-control">
-              <select id="activities-sort" class="activities-sort-select">
-                <option value="latest">Latest</option>
-                <option value="oldest">Oldest</option>
-                <option value="az">Title A-Z</option>
-              </select>
-              <i data-lucide="chevron-down" class="activities-sort-chevron"></i>
-            </div>
-          </div>
-        </div>
-
-        <!-- Activities List View -->
-        <div class="activities-list-container stagger-in" id="activities-list">
-
-          <!-- Card 1 -->
-          <div class="activity-card" data-date="2026-08" data-title="Becoming a Professional IT Practitioner">
-            <div class="activity-info">
-              <div class="activity-meta">
-                <span class="activity-badge">Reflection 1</span>
-              </div>
-              <h2 class="activity-title">Becoming a Professional IT Practitioner</h2>
-            </div>
-            <div class="activity-actions">
-              <!-- View Activity: opens .docx rendered inside the modal viewer -->
-              <button class="btn-primary view-activity-btn"
-                      data-docx="assets/Becoming a Professional IT Practitioner.docx"
-                      data-title="Becoming a Professional IT Practitioner">
-                <i data-lucide="eye"></i> View
-              </button>
-              <!-- Download: saves the actual .docx file -->
-              <a href="assets/Becoming a Professional IT Practitioner.docx" download
-                 class="btn-primary btn-primary-outline">
-                <i data-lucide="download"></i> Download
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="activity-card" data-date="2026-09" data-title="Introduction to AI Literacy and Responsible Use">
-            <div class="activity-info">
-              <div class="activity-meta">
-                <span class="activity-badge">Reflection 2</span>
-              </div>
-              <h2 class="activity-title">Introduction to AI Literacy and Responsible Use</h2>
-            </div>
-            <div class="activity-actions">
-              <!-- View Activity: opens .docx rendered inside the modal viewer -->
-              <button class="btn-primary view-activity-btn"
-                      data-docx="assets/Introduction to AI Literacy and Responsible Use.docx"
-                      data-title="Introduction to AI Literacy and Responsible Use">
-                <i data-lucide="eye"></i> View
-              </button>
-              <!-- Download: saves the actual .docx file -->
-              <a href="assets/Introduction to AI Literacy and Responsible Use.docx" download
-                 class="btn-primary btn-primary-outline">
-                <i data-lucide="download"></i> Download
-              </a>
-            </div>
-          </div>
-
-          <!-- Reflection 3: Application Letter -->
-          <div class="activity-card" data-date="2026-10" data-title="Application Letter">
-            <div class="activity-info">
-              <div class="activity-meta">
-                <span class="activity-badge">Reflection 3</span>
-              </div>
-              <h3 class="activity-title">Application Letter</h3>
-            </div>
-            <div class="activity-actions">
-              <button class="btn-primary view-activity-btn"
-                      data-pdf="assets/Application Letter.pdf"
-                      data-title="Application Letter">
-                <i data-lucide="eye"></i> View
-              </button>
-              <a href="assets/Application Letter.pdf" download
-                 class="btn-primary btn-primary-outline">
-                <i data-lucide="download"></i> Download
-              </a>
-            </div>
-          </div>
-
-          <!-- Reflection 4: Reflection Paper on Learning Soft Skills -->
-          <div class="activity-card" data-date="2026-11" data-title="Reflection Paper on Learning Soft Skills">
-            <div class="activity-info">
-              <div class="activity-meta">
-                <span class="activity-badge">Reflection 4</span>
-              </div>
-              <h3 class="activity-title">Reflection Paper on Learning Soft Skills</h3>
-            </div>
-            <div class="activity-actions">
-              <button class="btn-primary view-activity-btn"
-                      data-docx="assets/Reflection Paper on Learning Soft Skills.docx"
-                      data-title="Reflection Paper on Learning Soft Skills">
-                <i data-lucide="eye"></i> View
-              </button>
-              <a href="assets/Reflection Paper on Learning Soft Skills.docx" download
-                 class="btn-primary btn-primary-outline">
-                <i data-lucide="download"></i> Download
-              </a>
-            </div>
-          </div>
-
-          <!-- Reflection 5: Building Your IT Career -->
-          <div class="activity-card" data-date="2026-12" data-title="Building Your IT Career">
-            <div class="activity-info">
-              <div class="activity-meta">
-                <span class="activity-badge">Reflection 5</span>
-              </div>
-              <h3 class="activity-title">Building Your IT Career</h3>
-            </div>
-            <div class="activity-actions">
-              <button class="btn-primary view-activity-btn"
-                      data-pdf="assets/Reflection Paper Build Your IT Career.pdf"
-                      data-title="Reflection 5: Building Your IT Career">
-                <i data-lucide="eye"></i> View
-              </button>
-              <a href="assets/Reflection Paper Build Your IT Career.pdf" download
-                 class="btn-primary btn-primary-outline">
-                <i data-lucide="download"></i> Download
-              </a>
-            </div>
-          </div>
-
-        </div>
+        <!-- Clean 2-Column Glass Card Grid (Populated via app.js) -->
+        <section aria-label="Reflection Papers and Career Documents">
+          <div id="activities-grid" class="activities-grid"></div>
+        </section>
 
       </div>
     </main>
 
   </div>
 
-  <!-- ===== Document Viewer Modal ===== -->
-  <div class="doc-viewer-overlay" id="doc-viewer-modal">
-    <div class="doc-viewer-container">
-
-      <!-- Toolbar -->
-      <div class="doc-viewer-toolbar">
-        <div class="doc-toolbar-left">
-          <div class="doc-icon-wrapper">
+  <!-- Unified 2-in-1 Modal Document Viewer -->
+  <div id="viewer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+    <div class="viewer-panel">
+      <header class="viewer-toolbar">
+        <div class="viewer-title-group">
+          <div class="viewer-icon-badge">
             <i data-lucide="file-text"></i>
           </div>
-          <span class="doc-title-text" id="doc-viewer-title">Document</span>
-        </div>
-
-        <div class="doc-toolbar-center">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div class="doc-zoom-controls">
-              <button class="zoom-btn" id="zoom-out-btn" aria-label="Zoom Out"><i data-lucide="minus"></i></button>
-              <span class="zoom-level" id="zoom-percentage">100%</span>
-              <button class="zoom-btn" id="zoom-in-btn"  aria-label="Zoom In"><i data-lucide="plus"></i></button>
-              <button class="zoom-btn" id="zoom-reset-btn" aria-label="Reset Zoom"><i data-lucide="maximize-2"></i></button>
+          <div class="viewer-title-meta">
+            <h3 id="viewer-title" class="viewer-title">Document Preview</h3>
+            <div class="viewer-subrow">
+              <span id="viewer-format-pill" class="viewer-format-pill">DOCX</span>
+              <span id="viewer-page-pill" class="viewer-page-pill">Page 1 / 1</span>
             </div>
-            <!-- Page Indicator -->
-            <div id="doc-page-indicator" style="display: none;">1 / 1</div>
           </div>
         </div>
 
-        <div class="doc-toolbar-right">
-          <button class="doc-action-btn" id="doc-print-btn" title="Print">
-            <i data-lucide="printer"></i><span>Print</span>
-          </button>
-          <button class="doc-action-btn" id="doc-download-btn" title="Download .docx">
-            <i data-lucide="download"></i><span>Download</span>
-          </button>
-          <button class="doc-close-btn" id="doc-close-btn" aria-label="Close">
+        <div class="viewer-controls">
+          <div class="viewer-zoom-group" aria-label="Zoom Controls">
+            <button type="button" id="viewer-zoom-out" class="viewer-icon-btn" aria-label="Zoom Out">
+              <i data-lucide="minus"></i>
+            </button>
+            <span id="viewer-zoom-readout" class="viewer-zoom-readout">100%</span>
+            <button type="button" id="viewer-zoom-in" class="viewer-icon-btn" aria-label="Zoom In">
+              <i data-lucide="plus"></i>
+            </button>
+            <button type="button" id="viewer-zoom-reset" class="viewer-icon-btn" aria-label="Reset Zoom">
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </div>
+
+          <a id="viewer-download-btn" href="#" download class="viewer-download-btn">
+            <i data-lucide="download"></i>
+            <span>Download</span>
+          </a>
+
+          <button type="button" id="viewer-close-btn" class="viewer-close-btn" aria-label="Close Preview">
             <i data-lucide="x"></i>
+            <span>Close</span>
           </button>
         </div>
-      </div>
+      </header>
 
-      <!-- Document Body -->
-      <div class="doc-viewer-body" id="doc-viewer-body">
-        <div class="doc-paper-wrapper" id="doc-paper-wrapper">
-          <div class="doc-paper" id="doc-paper-content">
-            <!-- Rendered from .docx via docx-preview -->
-          </div>
+      <div id="viewer-stage" class="viewer-stage">
+        <div id="viewer-canvas-wrap" class="viewer-canvas-wrap">
+          <div id="viewer-content" style="width: 100%;"></div>
         </div>
       </div>
-
     </div>
   </div>
 
-  <!-- Lucide CDN -->
+  <!-- Libraries -->
   <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- PDF.js CDN for PDF rendering in the document viewer -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
-  <!-- JSZip (required dependency for docx-preview) -->
   <script src="js/jszip.min.js"></script>
-
-  <!-- docx-preview library -->
   <script src="js/docx-preview.min.js"></script>
-
-  <!-- Interactive Script -->
-  <script src="app.js" defer></script>
+  <script src="app.js?v=3.0.0" defer></script>
 </body>
 </html>
